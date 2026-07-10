@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Movimiento Parabolico</title>
+    <link rel="icon" type="image/png" href="logofisica.png">
+    <link rel="apple-touch-icon" href="logofisica.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <audio id="musicaFondo" src="music/espacio.mp3" loop preload="auto"></audio>
+    <audio id="sonidoClick" src="music/clickmc.mp3" preload="auto"></audio>
+
+    <div class="space-bg" aria-hidden="true">
+        <span class="star star-a"></span>
+        <span class="star star-b"></span>
+        <span class="star star-c"></span>
+        <span class="meteor-bg meteor-bg-a"></span>
+        <span class="meteor-bg meteor-bg-b"></span>
+    </div>
+
+    <main class="site-shell">
+        <section class="screen start-screen" id="pantallaInicio">
+            <div class="title-block">
+                <p class="eyebrow">Fisica interactiva</p>
+                <h1>Simulador de Movimiento Parabolico</h1>
+                <p>Controla velocidad, angulo, altura y gravedad para lanzar un meteorito y calcular su trayectoria.</p>
+            </div>
+
+            <div class="menu-actions">
+                <button type="button" id="btnJugar" class="menu-button primary">Jugar</button>
+                <button type="button" id="btnQueEs" class="menu-button secondary">¿Que es?</button>
+            </div>
+        </section>
+
+        <section class="screen info-screen is-hidden" id="pantallaInfo">
+            <div class="info-panel">
+                <p class="eyebrow">Concepto</p>
+                <h2>Movimiento parabolico</h2>
+                <p>
+                    El movimiento parabolico ocurre cuando un objeto se lanza con una velocidad inicial y queda bajo la
+                    accion de la gravedad. Su desplazamiento horizontal es uniforme, mientras que el desplazamiento
+                    vertical cambia por la aceleracion gravitatoria. Al combinar ambos movimientos aparece una trayectoria
+                    con forma de parabola.
+                </p>
+                <p>
+                    En este simulador puedes modificar la velocidad inicial, el angulo, la altura de salida y la gravedad
+                    para observar como cambian el alcance, la altura maxima, el tiempo de vuelo y la velocidad de impacto.
+                </p>
+                <div class="sources">
+                    <h3>Fuentes bibliograficas</h3>
+                    <ul>
+                        <li>
+                            Revista Brasileira de Ensino de Fisica en SciELO, revista especializada en ensenanza de fisica.
+                            <a href="https://www.scielo.br/j/rbef/" target="_blank" rel="noopener">Ver en SciELO</a>
+                        </li>
+                        <li>
+                            Busqueda SciELO sobre cinematica y movimiento de proyectiles para recursos didacticos.
+                            <a href="https://search.scielo.org/?q=cinematica%20movimiento%20proyectiles" target="_blank" rel="noopener">Buscar en SciELO</a>
+                        </li>
+                        <li>
+                            Portal SciELO Brasil, biblioteca cientifica de acceso abierto.
+                            <a href="https://www.scielo.br/" target="_blank" rel="noopener">Abrir SciELO</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="menu-actions compact">
+                    <button type="button" id="btnInfoJugar" class="menu-button primary">Jugar</button>
+                    <button type="button" id="btnVolverInicio" class="menu-button secondary">Volver</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen game-screen is-hidden" id="pantallaJuego">
+            <header class="game-header">
+                <div>
+                    <p class="eyebrow">Centro de control</p>
+                    <h1>Simulador de Movimiento Parabolico</h1>
+                    <p class="subtitle">Lanza el meteorito, alcanza el objetivo y exporta tus resultados.</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" id="btnMenu" class="small-button">Menu</button>
+                    <button type="button" id="btnMusica" class="small-button">Musica</button>
+                    <div class="status-container" aria-live="polite">
+                        <span class="status"></span>
+                        <span class="status-text" id="estado">Simulador listo</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="main-content">
+                <aside class="left-panel">
+                    <section class="panel">
+                        <h2>Parametros</h2>
+
+                        <div class="input-group">
+                            <label for="v0">Velocidad inicial</label>
+                            <input type="range" id="v0" min="1" max="100" value="20" step="1">
+                            <div class="input-with-value">
+                                <input type="number" id="v0_num" min="1" max="100" value="20" step="1">
+                                <span class="unit">m/s</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="angulo">Angulo de lanzamiento</label>
+                            <input type="range" id="angulo" min="0" max="90" value="45" step="1">
+                            <div class="input-with-value">
+                                <input type="number" id="angulo_num" min="0" max="90" value="45" step="1">
+                                <span class="unit">grados</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="alturaInicial">Altura inicial</label>
+                            <div class="input-with-value">
+                                <input type="number" id="alturaInicial" min="0" max="200" value="0" step="0.5">
+                                <span class="unit">m</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="gravedad">Gravedad</label>
+                            <div class="input-with-value">
+                                <input type="number" id="gravedad" min="0.1" max="30" value="9.8" step="0.1">
+                                <span class="unit">m/s2</span>
+                            </div>
+                            <div class="segmented-control" aria-label="Presets de gravedad">
+                                <button type="button" data-gravity="1.62">Luna</button>
+                                <button type="button" data-gravity="3.71">Marte</button>
+                                <button type="button" data-gravity="9.8" class="active">Tierra</button>
+                                <button type="button" data-gravity="24.79">Jupiter</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="objetivo">Objetivo de impacto</label>
+                            <input type="range" id="objetivo" min="5" max="250" value="45" step="1">
+                            <div class="input-with-value">
+                                <input type="number" id="objetivo_num" min="5" max="250" value="45" step="1">
+                                <span class="unit">m</span>
+                            </div>
+                        </div>
+
+                        <div class="button-row">
+                            <button type="button" id="btnAnimar" class="btn-primary">Lanzar meteorito</button>
+                            <button type="button" id="btnReiniciar" class="btn-secondary">Reiniciar</button>
+                        </div>
+                        <button type="button" id="btnObjetivo" class="btn-secondary full-button">Nuevo objetivo</button>
+                    </section>
+
+                    <section class="panel mission-panel">
+                        <h2>Mision activa</h2>
+                        <div class="mission-status" id="mensajeMision">Ajusta el disparo y alcanza el objetivo.</div>
+                        <div class="score-grid">
+                            <article>
+                                <span>Puntaje</span>
+                                <strong id="puntaje">0</strong>
+                            </article>
+                            <article>
+                                <span>Intentos</span>
+                                <strong id="intentos">0</strong>
+                            </article>
+                            <article>
+                                <span>Mejor precision</span>
+                                <strong id="mejorPrecision">-- m</strong>
+                            </article>
+                        </div>
+                        <div class="quick-actions">
+                            <button type="button" data-preset="alto">Tiro alto</button>
+                            <button type="button" data-preset="rasante">Rasante</button>
+                            <button type="button" data-preset="optimo">Optimo</button>
+                            <button type="button" id="btnDesafio">Reto</button>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <h2>Resultados</h2>
+                        <div class="result-grid">
+                            <article class="result-card">
+                                <span>Tiempo de vuelo</span>
+                                <strong id="tiempo">-- s</strong>
+                            </article>
+                            <article class="result-card">
+                                <span>Alcance horizontal</span>
+                                <strong id="alcance">-- m</strong>
+                            </article>
+                            <article class="result-card">
+                                <span>Altura maxima</span>
+                                <strong id="altura">-- m</strong>
+                            </article>
+                            <article class="result-card">
+                                <span>Precision al objetivo</span>
+                                <strong id="precision">-- m</strong>
+                            </article>
+                        </div>
+                    </section>
+                </aside>
+
+                <section class="right-panel">
+                    <section class="panel visual-panel">
+                        <div class="panel-title-row">
+                            <div>
+                                <h2>Trayectoria del meteorito</h2>
+                                <p class="panel-subtitle">Ajusta los parametros y lanza el meteorito para ver su recorrido.</p>
+                            </div>
+                            <div class="metric-strip">
+                                <span>Vx: <strong id="vx">--</strong></span>
+                                <span>Vy: <strong id="vy">--</strong></span>
+                                <span>Impacto: <strong id="velocidad">--</strong></span>
+                                <span>Angulo optimo: <strong id="anguloOptimo">--</strong></span>
+                            </div>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="trayectoriaCanvas" width="900" height="520" aria-label="Grafica de trayectoria del meteorito"></canvas>
+                            <div class="game-overlay">
+                                <span>Planeta 1: Lanzamiento</span>
+                                <span>Planeta 2: Objetivo</span>
+                                <span>Reto: <strong id="overlayReto">Libre</strong></span>
+                            </div>
+                            <div class="winner-message is-hidden" id="mensajeGanador">
+                                <strong>GANADOR</strong>
+                                <span>El meteorito impacto en el planeta objetivo.</span>
+                            </div>
+                        </div>
+                        <div class="game-hud">
+                            <span>Tiempo: <strong id="hudTiempo">0.00 s</strong></span>
+                            <span>Posicion: <strong id="hudPosicion">0.00 m, 0.00 m</strong></span>
+                            <span>Velocidad: <strong id="hudVelocidad">0.00 m/s</strong></span>
+                            <span>Objetivo: <strong id="hudObjetivo">45.00 m</strong></span>
+                            <span>Precision: <strong id="hudPrecision">-- m</strong></span>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-title-row">
+                            <div>
+                                <h2>Datos finales</h2>
+                                <span class="table-note">Inicio, 25%, 50%, 75% e impacto</span>
+                            </div>
+                            <button type="button" id="btnExportar" class="btn-exportar">Exportar Excel</button>
+                        </div>
+                        <div class="table-container">
+                            <table id="tabla">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Tiempo (s)</th>
+                                        <th>X (m)</th>
+                                        <th>Y (m)</th>
+                                        <th>Velocidad (m/s)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaBody">
+                                    <tr><td colspan="5">Ajusta los parametros para simular.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer-credit">Desarrollado por JaszPE</footer>
+    <script src="simulador.js"></script>
+</body>
+</html>
