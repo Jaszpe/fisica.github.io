@@ -11,20 +11,6 @@ Simulador interactivo de trayectoria de un meteorito con portada, musica de fond
 - `music/clickmc.mp3`: sonido de botones.
 - `vista.html`: copia de trabajo local anterior.
 
-## Publicar en GitHub Pages
-
-1. Crea un repositorio en GitHub.
-2. Sube estos archivos a la rama `main`.
-3. En GitHub entra a `Settings` > `Pages`.
-4. En `Build and deployment`, selecciona:
-   - Source: `Deploy from a branch`
-   - Branch: `main`
-   - Folder: `/root`
-5. Guarda los cambios.
-
-GitHub generara un enlace parecido a:
-
-`https://TU-USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/`
 
 ## Uso
 
